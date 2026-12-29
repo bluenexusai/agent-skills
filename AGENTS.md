@@ -2,7 +2,7 @@
 
 블루넥서스 팀의 에이전트 스킬 저장소입니다. 설치되는 스킬은 `skills/`에 있습니다.
 
-`bnai` 스킬은 팀 플레이북입니다. `skills/bnai/SKILL.md`에는 본문을 읽는 방법만 있고, 본문은 Confluence 스페이스 `BNAI`에 있습니다. 에이전트가 본문과 플레이북이 가리키는 `skills/`의 원본을 바로 읽으므로, 본문을 고친 내용과 병합된 `skills/` 변경은 사용자가 스킬을 업데이트하지 않아도 bnai 작업에 바로 적용됩니다. `skills/bnai/SKILL.md`를 고치면 사용자가 스킬을 다시 설치해야 합니다.
+`bnai` 스킬은 팀 플레이북입니다. `skills/bnai/SKILL.md`에는 본문을 읽는 방법만 있고, 본문은 Confluence 스페이스 `BNAI`에 있습니다. 에이전트가 본문과 플레이북이 가리키는 `skills/`의 원본을 바로 읽으므로, 본문을 고친 내용과 `main`에 push한 `skills/` 변경은 사용자가 스킬을 업데이트하지 않아도 bnai 작업에 바로 적용됩니다. `skills/bnai/SKILL.md`를 고치면 사용자가 스킬을 다시 설치해야 합니다.
 
 ## 스킬을 만들거나 고칠 때
 
@@ -15,7 +15,7 @@ Confluence 스페이스 `BNAI`의 bnai 본문을 고치는 작업도 해당합�
    - 참조한 파일과 페이지가 존재하고, 다른 문서를 가리키는 경로와 링크가 이어집니다.
    - 플레이북이나 규칙 페이지를 더하거나, 옮기거나, 이름을 바꿨으면 오버뷰의 "플레이북·규칙·스킬" 절과 `skills/bnai/SKILL.md`의 `description`이 맞습니다. `argument-hint`에는 플레이북만 있습니다.
    - 새 세션에서 그 스킬로 작은 작업을 해 보고, 적은 대로 읽히는지 봅니다.
-4. **PR을 올립니다.** 저장소 파일을 고쳤으면 [playbooks > open-pr](https://bluenexusai.atlassian.net/wiki/spaces/BNAI/pages/5669128)를 따릅니다.
+4. **`main`에 바로 push합니다.** 이 저장소는 Confluence처럼 빠른 문서 편집 경험을 위해 PR을 올리지 않습니다. push하기 전에 사용자에게 diff를 보여 주고 승인받습니다.
 
 ## 쓰는 법
 
