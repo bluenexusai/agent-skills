@@ -1,0 +1,12 @@
+{
+  "name": "agent-skills",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write --ignore-unknown --no-error-on-unmatched-pattern"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "lefthook": "2.3.1",
+    "prettier": "3.10.2"
+  }
+}

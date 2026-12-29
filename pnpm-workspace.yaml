@@ -1,0 +1,4 @@
+allowBuilds:
+  lefthook@2.3.1: true
+
+savePrefix: ""
