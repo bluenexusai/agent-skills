@@ -10,14 +10,23 @@ argument-hint: "[feature|bugfix|spike|create-story|tdd|acceptance|review|open-pr
 
 ## 본문 읽기
 
-먼저 스페이스 `BNAI`의 오버뷰(스페이스 홈페이지)를 읽고 그 지시를 따르세요. 스페이스에서 홈페이지 ID(`homepageId`)를 조회한 다음, 그 ID로 본문을 읽습니다.
+먼저 스페이스 `BNAI`의 오버뷰(스페이스 홈페이지)를 읽고 그 지시를 따르세요. 스페이스에서 홈페이지 ID(`homepageId`)를 조회한 다음, 그 ID로 본문을 읽습니다. 스페이스 주소(`/wiki/spaces/BNAI/overview`)로는 읽을 수 없습니다.
+
+`twg`:
 
 ```sh
 twg confluence space get --key BNAI
 twg confluence content get <homepageId> --detail full --format md
 ```
 
-- 본문이 다른 페이지를 링크하면 그 링크 주소로 `twg confluence content get <링크 주소> --detail full --format md`를 실행해 읽습니다. 설명은 `twg`를 기준으로 작성했지만, 원문을 읽을 수 있는 다른 도구(Atlassian 커넥터 등)를 써도 됩니다.
+Atlassian MCP 서버(Claude의 Atlassian 커넥터, ChatGPT·Codex의 Atlassian 플러그인 등):
+
+```
+executeRead(cloudId="bluenexusai.atlassian.net", name="getConfluenceSpace", inputs={"spaceIdOrKey": "BNAI"})
+getConfluenceContent(cloudId="bluenexusai.atlassian.net", contentId="<homepageId>", detail="full", content_format="markdown")
+```
+
+- 본문이 다른 페이지를 링크하면 같은 방법으로 읽습니다. `twg`는 `<homepageId>` 자리에 링크 주소를 넣고, Atlassian MCP 서버는 `contentId` 대신 `contentUrl="<링크 주소>"`를 넣습니다. 원문을 읽을 수 있는 다른 도구를 써도 됩니다.
 - 이 스킬에 인자가 주어졌으면 그 인자는 플레이북의 이름입니다. 오버뷰를 읽은 다음, 오버뷰의 플레이북 목록에서 `playbooks > <인자>` 링크를 따라 읽으세요.
 - 원문을 그대로 읽으세요. 웹 페이지를 가져와 요약해 주는 도구처럼 내용을 줄여서 돌려주는 도구로는 읽지 마세요.
 
